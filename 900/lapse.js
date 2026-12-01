@@ -1830,7 +1830,7 @@ function runPayload(PLfile) {
 }
 
 function hostFail() {
-    msgs.innerHTML = "فشل تحميل ملف GoldHEN! يجب إعادة تشغيل جهازك الآن وحاول مجدداً.";
+    msgs.innerHTML = "فشل تحميل ملف GoldHEN! يجب عليك إعادة تشغيل جهازك الآن والمحاولة مجدداً.";
     msgs.style.color = "yellow";
 }
 
