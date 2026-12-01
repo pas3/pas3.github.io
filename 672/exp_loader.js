@@ -29,7 +29,7 @@ xhr.onreadystatechange=function(){
     if(xhr.readyState!==4 || payloadRequestFinished) return;
     payloadRequestFinished = true;
     if((xhr.status!==200 && xhr.status!==0) || !xhr.response || !xhr.response.byteLength){
-        reportGoldHENLoadFailure("فشل تحميل ملف GoldHEN. تحقق من الكاش ثم أعد المحاولة.");
+        reportGoldHENLoadFailure("فشل تحميل ملف GoldHEN! اضغط على زر PS، وأعد فتح المتصفح"");
         return;
     }
     try {
@@ -42,7 +42,7 @@ xhr.onreadystatechange=function(){
         write_mem(window.pl_blob,payload);
         load_payload();
     } catch(e) {
-        reportGoldHENLoadFailure("فشل تحميل GoldHEN! أعد تشغيل الجهاز وحاول مجدداً.");
+        reportGoldHENLoadFailure("فشل تحميل ملف GoldHEN! يجب عليك إعادة تشغيل جهازك الآن والمحاولة مجدداً.");
     }
 };
 xhr.onerror=function(){
