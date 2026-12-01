@@ -114,7 +114,7 @@ async function doJb() {
     msgs.innerHTML = "تم تحميل GoldHEN بنجاح  — بشير للصيانة";
     logger.info("===END===");
   } catch (e) {
-    msgs.innerHTML = "فشل تحميل ملف GoldHEN! أعد تشغيل الجهاز وحاول مجدداً.";
+    msgs.innerHTML = "فشل تحميل ملف GoldHEN! يجب عليك إعادة تشغيل جهازك الآن والمحاولة مجدداً.";
     msgs.style.color = "yellow";
   }
 }
