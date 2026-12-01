@@ -37,7 +37,7 @@ function hostOk() {
 function hostFail() {
   var m = document.getElementById("msgs") || document.getElementById("msg");
   if (m) {
-    m.innerHTML = "فشل تحميل ملف GoldHEN! أعد تشغيل الجهاز وحاول مجدداً.";
+    m.innerHTML = "فشل تحميل ملف GoldHEN! يجب عليك إعادة تشغيل جهازك الآن والمحاولة مجدداً.";
     m.style.color = "yellow";
   }
 }
