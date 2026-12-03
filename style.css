@@ -195,17 +195,17 @@ body > h1:first-of-type:not(#msgs) {
               0 0 20px var(--frame-glow),
               inset 0 1px rgba(255, 255, 255, .07);
   line-height: 1.8;
-  overflow-wrap: anywhere;
+  white-space: nowrap; /* يجبر الجملة على البقاء في سطر واحد */
 }
 #supportedFirmware .fw-title {
   display: inline-block;
-  color: #fff !important;
+  color: #ffffff !important; /* اللون الأبيض للعنوان */
   font-weight: 700;
 }
 #supportedFirmware .fw-list {
-  display: block;
-  margin-top: 3px;
-  color: #72dcff !important;
+  display: inline-block; /* تم تغييره من block لكي لا ينزل لسطر جديد */
+  margin-right: 5px;
+  color: #55DFFF !important; /* اللون السماوي لباقي الجملة */
   font-weight: 700;
   line-height: 1.8;
 }
