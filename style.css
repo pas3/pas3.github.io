@@ -130,7 +130,7 @@ hr {
 }
 
 
-/* Keep Latin firmware versions and cache percentages isolated inside Arabic text. */
+
 #msgs bdi {
   direction: ltr;
   unicode-bidi: isolate;
@@ -148,15 +148,13 @@ hr {
     font-weight: bold;
 }
 
-/* إطارات زجاجية محسّنة — أضيفت فوق تنسيق b3 الأصلي.
-   تم الإبقاء على خلفية body وملف img.jpg كما هما دون تعديل. */
+
 :root {
   --frame-navy: rgba(2, 12, 34, .78);
   --frame-edge: rgba(98, 203, 255, .50);
   --frame-glow: rgba(32, 147, 255, .13);
 }
 
-/* شارة إصدار النظام */
 .fw-badge {
   background: var(--frame-navy);
   border: 1px solid var(--frame-edge);
@@ -166,7 +164,6 @@ hr {
               inset 0 1px rgba(255, 255, 255, .08);
 }
 
-/* عنوان صفحة تثبيت الكاش */
 body > h1:first-of-type:not(#msgs) {
   width: fit-content;
   max-width: 94%;
@@ -180,7 +177,7 @@ body > h1:first-of-type:not(#msgs) {
               inset 0 1px rgba(255, 255, 255, .07);
 }
 
-/* إطار الإصدارات المدعومة */
+
 #supportedFirmware {
   display: block;
   width: fit-content;
@@ -195,22 +192,22 @@ body > h1:first-of-type:not(#msgs) {
               0 0 20px var(--frame-glow),
               inset 0 1px rgba(255, 255, 255, .07);
   line-height: 1.8;
-  white-space: nowrap; /* يجبر الجملة على البقاء في سطر واحد */
+  white-space: nowrap; 
 }
 #supportedFirmware .fw-title {
   display: inline-block;
-  color: #ffffff !important; /* اللون الأبيض للعنوان */
+  color: #ffffff !important; 
   font-weight: 700;
 }
 #supportedFirmware .fw-list {
-  display: inline-block; /* تم تغييره من block لكي لا ينزل لسطر جديد */
+  display: inline-block; 
   margin-right: 5px;
-  color: #55DFFF !important; /* اللون السماوي لباقي الجملة */
+  color: #55DFFF !important; 
   font-weight: 700;
   line-height: 1.8;
 }
 
-/* إطار رسائل التحميل والنجاح والفشل */
+
 #msgs {
   background: rgba(1, 8, 25, .84);
   border: 1px solid var(--frame-edge);
@@ -238,7 +235,7 @@ body > h1:first-of-type:not(#msgs) {
               inset 0 1px rgba(255, 255, 255, .08);
 }
 
-/* إطار هادئ لتوقيع المطوّر أسفل الصفحات */
+
 body > h1:last-of-type:not(#msgs) {
   width: min(1080px, 94%);
   margin-left: auto;
