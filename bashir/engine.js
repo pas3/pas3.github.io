@@ -8,9 +8,7 @@
   var liveLog = document.getElementById("liveLog");
   var started = false;
 
-  // The bundled Wobkot implementation contains firmware profiles from 9.00
-  // through 14.02. The root host routes only this range into this engine.
-  // Keep the 6.72 Bad Hoist branch separate.
+
   function isSupportedFirmware(code) {
     return code >= 900 && code <= 1402;
   }
@@ -59,7 +57,7 @@
     statusEl.textContent = "بدأ تحميل ملفات المحرك. لا تغلق المتصفح أثناء التنفيذ.";
     liveLog.textContent = "Loading Wobkot / Afterglow source…";
 
-    // The supplied kernel source writes to the element named `msgs` on success.
+ 
     window.msgs = document.getElementById("msgs");
 
     var script = document.createElement("script");
