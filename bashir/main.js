@@ -49,7 +49,7 @@ function hostFail() {
   setHostStatus("تعذّر تحميل GoldHEN. أعد تشغيل الجهاز ثم حاول مرة أخرى.", "failure");
 }
 function hostAlready() {
-  setHostStatus("لنظام مفعّل مسبقاً؛ أعد تشغيل الجهاز إذا لم يظهر GoldHEN  — بشير للصيانة", "success");
+  setHostStatus("النظام مفعّل مسبقاً؛ أعد تشغيل الجهاز إذا لم يظهر GoldHEN  — بشير للصيانة", "success");
 }
 
 window.onerror = function (message, source, line, column, error) {
