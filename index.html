@@ -15,8 +15,7 @@
     var fwVersion = match ? match[1] : "غير معروف";
     var fwNum = match ? parseFloat(fwVersion) : NaN;
 
-    // 6.72 remains on its independent branch. Firmware 9.00-14.02
-    // uses the single Bashir cache and the bundled Wobkot/Afterglow engine.
+
     var unifiedRoute = {
         min: 9.00,
         max: 14.02,
@@ -98,7 +97,6 @@
         return;
     }
 
-    // Keep the independently tested 6.72 branch unchanged.
     if (fwVersion === "6.72") {
         window.location.replace("672/index.html");
         return;
