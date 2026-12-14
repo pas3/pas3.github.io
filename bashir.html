@@ -54,10 +54,8 @@ function startOfflineRuntime() {
     if (window.__bashirOfflineRuntimeStarted) return;
     window.__bashirOfflineRuntimeStarted = true;
 
-    // أبقِ الصفحة الحالية ظاهرة وانتقل مباشرة إلى محرك التشغيل لتجنب ومضة
-    // الشاشة الناتجة عن الانتقال الكامل إلى index.html.
-    document.title = "Bashir PS4 Stable";
-    // اعرض إصدار النظام المكتشف في الشارة، وأخفِ عنوان تثبيت الكاش أثناء التشغيل.
+     document.title = "Bashir PS4 Stable";
+
     showDetectedFirmware();
     var badge = document.getElementById("fwBadge");
     if (badge) badge.classList.add("show");
@@ -93,12 +91,12 @@ function startOfflineRuntime() {
     };
     appCache.onerror = function () {
         if (hasPreviouslyInstalledCache(appCache)) {
-            // الكاش موجود بالفعل: ابدأ التشغيل في الصفحة الحالية دون انتقال كامل.
+         
             try { localStorage.setItem("bashirCacheReady", "yes"); } catch (e) {}
             startOfflineRuntime();
             return;
         }
-        // لا توجد نسخة سابقة: احتفظ برسالة فشل التثبيت الأولي.
+    
         setCacheMessage("فشل التثبيت الأولي للكاش. أعد الاتصال بالإنترنت ثم حاول التثبيت من جديد.", "failure");
     };
 })();
