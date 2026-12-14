@@ -1,0 +1,19 @@
+CACHE MANIFEST
+# Bashir Electronic cache refresh - cache page renamed to bashir.html - 2026-12-14
+
+CACHE:
+index.html
+bashir.html
+style.css
+img.jpg
+goldhen_2.4b18.14.bin
+bashir/main.js
+bashir/misc.js
+bashir/userland.js
+bashir/kernel.js
+bashir/worker.js
+bashir/ps4/impl.js
+bashir/ps4/afterglow.js
+
+NETWORK:
+*
