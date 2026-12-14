@@ -15,7 +15,6 @@ function showDetectedFirmware() {
     if (badge) badge.classList.add("show");
 }
 document.addEventListener("DOMContentLoaded", showDetectedFirmware);
-
 function setCacheMessage(message, status) {
     var el = document.getElementById("msgs");
     if (!el) return;
@@ -53,16 +52,13 @@ function hasPreviouslyInstalledCache(appCache) {
 function startOfflineRuntime() {
     if (window.__bashirOfflineRuntimeStarted) return;
     window.__bashirOfflineRuntimeStarted = true;
-
      document.title = "Bashir PS4 Stable";
-
     showDetectedFirmware();
     var badge = document.getElementById("fwBadge");
     if (badge) badge.classList.add("show");
     var heading = document.getElementById("cacheTitle");
     if (heading) heading.style.display = "none";
     setCacheMessage("جارٍ تحميل GoldHEN، يُرجى الانتظار", "progress");
-
     var script = document.createElement("script");
     script.src = "bashir/main.js";
     script.async = false;
@@ -96,8 +92,7 @@ function startOfflineRuntime() {
             startOfflineRuntime();
             return;
         }
-    
-        setCacheMessage("فشل التثبيت الأولي للكاش. أعد الاتصال بالإنترنت ثم حاول التثبيت من جديد.", "failure");
+            setCacheMessage("فشل التثبيت الأولي للكاش. أعد الاتصال بالإنترنت ثم حاول التثبيت من جديد.", "failure");
     };
 })();
 </script>
