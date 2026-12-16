@@ -5,7 +5,7 @@ const logger = {
 
   init() {
     this.console = document.getElementById('console');
-    // Hide console completely. Enable with ?log=1
+
     if (!SHOW_LOG) {
       try {
         if (this.console) {
