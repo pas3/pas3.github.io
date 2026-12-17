@@ -1,0 +1,19 @@
+CACHE MANIFEST
+# Bashir diagnostic update - 2026-12-17
+
+CACHE:
+index.html
+bashir.html
+bashir.css
+bashir.jpg
+bashir.bin
+bashir/main.js
+bashir/misc.js
+bashir/userland.js
+bashir/kernel.js
+bashir/worker.js
+bashir/ps4/impl.js
+bashir/ps4/afterglow.js
+
+NETWORK:
+*
