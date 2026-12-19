@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" manifest="bashir.manifest">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bashir Electronic — تثبيت التخزين المؤقت</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1 id="cacheTitle">تثبيت التخزين المؤقت</h1>
+  <div id="fwBadge" class="fw-badge show">الإصدارات المدعومة: <bdi dir="ltr">9.00–14.02</bdi></div>
+  <footer id="supportedFirmware" dir="rtl" lang="ar">
+    <span class="fw-title">الإصدارات المدعومة:</span>
+    <span class="fw-list" dir="ltr">9.00–9.60 • 10.00 • 10.01 • 10.50 • 11.00 • 11.02 • 11.50–12.02 • 12.50–13.00 • 13.02–13.52 • 14.00 • 14.02</span>
+  </footer>
+  <hr>
+  <h1 id="msgs" class="msg-progress" aria-live="polite">جارٍ بدء تثبيت ملفات التشغيل...</h1>
+  <h1 class="credit">
+    <span>تصميم وتطوير:</span>
+    <span class="credit-name">بشير لصيانة الأجهزة الإلكترونية — أجدابيا، شارع طرابلس الداخلي.</span>
+  </h1>
+
+  <script>
+    (function () {
+      var message = document.getElementById("msgs");
+      var cache = window.applicationCache;
+
+      function show(text, className) {
+        if (!message) return;
+        message.textContent = text;
+        message.className = className || "msg-progress";
+      }
+
+      function done() {
+        show("تم تثبيت ملفات التشغيل بنجاح ✔", "msg-success");
+        window.setTimeout(function () {
+          show("أغلق المتصفح ثم أعد فتحه، ويمكنك بعدها فصل الإنترنت.", "msg-success");
+        }, 1800);
+      }
+
+      function progress(event) {
+        if (event && event.lengthComputable && event.total > 0) {
+          var percent = Math.max(0, Math.min(100, Math.round(event.loaded / event.total * 100)));
+          show("جارٍ تثبيت ملفات التشغيل دون اتصال بالإنترنت: " + percent + "%");
+        } else {
+          show("جارٍ تنزيل ملفات التشغيل للتخزين دون اتصال بالإنترنت...");
+        }
+      }
+
+      if (!cache) {
+        show("هذا المتصفح لا يدعم التخزين المؤقت المطلوب. استخدم متصفح PS4 المدعوم.", "msg-failure");
+        return;
+      }
+
+      cache.addEventListener("progress", progress, false);
+      cache.addEventListener("cached", done, false);
+      cache.addEventListener("noupdate", function () {
+        show("التخزين المؤقت موجود ومحدّث بالفعل ✔", "msg-success");
+      }, false);
+      cache.addEventListener("updateready", function () {
+        try { cache.swapCache(); } catch (e) {}
+        done();
+      }, false);
+      cache.addEventListener("error", function () {
+        if (cache.status === 1) {
+          show("التخزين المؤقت السابق ما زال متاحاً. لم يكتمل التحديث الجديد.", "msg-failure");
+        } else {
+          show("تعذّر تثبيت التخزين المؤقت. تحقق من اتصال الإنترنت ثم أعد المحاولة.", "msg-failure");
+        }
+      }, false);
+
+      if (cache.status === 1) {
+        show("التخزين المؤقت موجود بالفعل. يمكنك إغلاق المتصفح وإعادة فتحه دون إنترنت.", "msg-success");
+      } else if (cache.status === 4) {
+        try { cache.swapCache(); } catch (e) {}
+        done();
+      } else if (cache.status === 2 || cache.status === 3) {
+        show("جارٍ تثبيت ملفات التشغيل دون اتصال بالإنترنت...");
+      } else if (cache.status === 0) {
+        try { cache.update(); } catch (e) {
+          show("تعذّر بدء التثبيت. أعد تحميل الصفحة أثناء الاتصال بالإنترنت.", "msg-failure");
+        }
+      }
+    })();
+  </script>
+</body>
+</html>
