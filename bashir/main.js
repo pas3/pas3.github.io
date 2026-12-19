@@ -37,21 +37,21 @@ const logger = {
 function hostOk() {
   var m = document.getElementById("msgs") || document.getElementById("msg");
   if (m) {
-    m.textContent = "تم تشغيل Bashir بنجاح — بشير للصيانة";
+    m.textContent = "تم تحميل GoldHEN بنجاح — بشير للصيانة";
     m.className = "msg-success";
   }
 }
 function hostFail() {
   var m = document.getElementById("msgs") || document.getElementById("msg");
   if (m) {
-    m.textContent = "تعذّر تشغيل Bashir. أعد تشغيل الجهاز ثم حاول مرة أخرى.";
+    m.textContent = "تعذّر تحميل GoldHEN. أعد تشغيل الجهاز ثم حاول مرة أخرى.";
     m.className = "msg-failure";
   }
 }
 function hostAlready() {
   var m = document.getElementById("msgs") || document.getElementById("msg");
   if (m) {
-    m.textContent = "النظام مفعّل مسبقاً؛ أعد تشغيل الجهاز إذا لم يظهر Bashir — بشير للصيانة";
+    m.textContent = "النظام مفعّل مسبقاً؛ أعد تشغيل الجهاز إذا لم يظهر GoldHEN  — بشير للصيانة";
     m.className = "msg-success";
   }
 }
