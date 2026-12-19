@@ -240,7 +240,6 @@ body > h1:last-of-type:not(#msgs) {
 }
 
 
-/* تحسين وضوح العبارات العربية ومعلومات الحقوق */
 .credit {
   width: min(1080px, 94%);
   margin: 40px auto 12px;
