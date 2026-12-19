@@ -99,7 +99,7 @@
       appCache.addEventListener("noupdate", cacheReady, false);
       appCache.addEventListener("updateready", cacheReady, false);
       appCache.addEventListener("error", function () {
-        // عند فشل تحديث جديد، يمكن الاستمرار فقط إذا كانت هناك نسخة مخزنة سابقة صالحة.
+
         if (appCache.status === 1 || appCache.status === 4) {
           cacheReady();
         } else {
@@ -107,8 +107,7 @@
         }
       }, false);
 
-      // 1 = IDLE (نسخة مخزنة وصالحة)، 4 = UPDATEREADY (تحديث جاهز).
-      // 2 و3 تعنيان أن فحص/تنزيل الملفات ما زال جارياً.
+ 
       if (appCache.status === 1 || appCache.status === 4) {
         cacheReady();
       } else if (appCache.status === 2 || appCache.status === 3) {
