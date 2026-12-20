@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" manifest="bashir.manifest">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Bashir Electronic</title>
+  <link rel="stylesheet" href="bashir.css">
+</head>
+<body>
+  <div id="fwBadge" class="fw-badge" aria-live="polite">
+    إصدار النظام المكتشف: <bdi id="fwVersion" dir="ltr">---</bdi>
+  </div>
+<hr>
+  <h1 id="msgs" class="msg-progress" aria-live="polite">جارٍ التحقق من التخزين المؤقت...</h1>
+
+  <h1 class="credit">
+    <span>تعريب وتطوير:</span>
+    <span class="credit-name">بشير لصيانة الأجهزة الإلكترونية — أجدابيا، شارع طرابلس الداخلي.</span>
+    <span> • Special Thanks to:</span>
+    <span class="credit-name">Gamer Hack, AlAzif, ChendoChap, SiSTR0, Abc</span>
+  </h1>
+
+  <script>
+    (function () {
+      "use strict";
+
+      var WAIT_KEY = "bashir_wait_browser_restart_v4";
+      var match = String(navigator.userAgent || "").match(/PlayStation\s+4[ /]([\d.]+)/i);
+      var fwVersion = match ? match[1] : "غير معروف";
+      var fwNum = match ? Number(fwVersion) : NaN;
+      var messages = document.getElementById("msgs");
+      var badge = document.getElementById("fwBadge");
+      var badgeVersion = document.getElementById("fwVersion");
+      var appCache = window.applicationCache;
+      var hostStarted = false;
+      var installCompletedInThisPage = false;
+      var cacheDecisionMade = false;
+
+      function setMessage(text, className) {
+        if (!messages) return;
+        messages.textContent = text;
+        messages.className = className || "msg-progress";
+      }
+
+      function hasSessionGuard() {
+        try { return window.sessionStorage.getItem(WAIT_KEY) === "1"; }
+        catch (e) { return installCompletedInThisPage; }
+      }
+
+      function setSessionGuard() {
+        installCompletedInThisPage = true;
+        try { window.sessionStorage.setItem(WAIT_KEY, "1"); } catch (e) {}
+      }
+
+      function showRestartInstructions() {
+        cacheDecisionMade = true;
+        setMessage("يرجى فصل الإنترنت وإغلاق متصفح PS4 بالكامل، ثم إعادة فتحه.", "msg-progress");
+      }
+
+      function showInstallCompleted() {
+        cacheDecisionMade = true;
+        setSessionGuard();
+        setMessage("تم تثبيت الكاش بنجاح ✔", "msg-success");
+        window.setTimeout(showRestartInstructions, 1700);
+      }
+
+      function showProgress(event) {
+        if (!messages) return;
+        messages.textContent = "جارٍ تثبيت ملفات التشغيل دون اتصال بالإنترنت: ";
+        messages.className = "msg-progress";
+        if (event && event.lengthComputable && event.total > 0) {
+          var percent = Math.max(0, Math.min(100, Math.round(event.loaded * 100 / event.total)));
+          var value = document.createElement("bdi");
+          value.setAttribute("dir", "ltr");
+          value.textContent = String(percent) + "%";
+          messages.appendChild(value);
+        } else {
+          messages.appendChild(document.createTextNode("جارٍ التنزيل..."));
+        }
+      }
+
+      function loadHost() {
+        if (hostStarted) return;
+        cacheDecisionMade = true;
+        hostStarted = true;
+        setMessage("جارٍ تحميل GoldHEN، يُرجى الانتظار...", "msg-progress");
+        var script = document.createElement("script");
+        script.src = "bashir/main.js";
+        script.onerror = function () {
+          hostStarted = false;
+          setMessage("تعذّر تحميل ملفات التشغيل من الكاش المحلي. أعد تثبيت الكاش أثناء الاتصال بالإنترنت.", "msg-failure");
+        };
+        document.head.appendChild(script);
+      }
+
+      function isSupportedFirmware(value) {
+        return (value >= 9.00 && value <= 9.60) ||
+          value === 10.00 || value === 10.01 || value === 10.50 ||
+          value === 11.00 || value === 11.02 ||
+          (value >= 11.50 && value <= 12.02) ||
+          (value >= 12.50 && value <= 13.00) ||
+          (value >= 13.02 && value <= 13.52) ||
+          value === 14.00 || value === 14.02;
+      }
+
+      if (match && badge && badgeVersion) {
+        badgeVersion.textContent = fwVersion;
+        badge.classList.add("show");
+      }
+
+      if (!match) {
+        setMessage("هذه الصفحة مخصصة لأجهزة PlayStation 4 فقط.", "msg-failure");
+        return;
+      }
+
+      if (!isFinite(fwNum) || !isSupportedFirmware(fwNum)) {
+        setMessage("إصدار النظام غير مدعوم: " + fwVersion + ".", "msg-failure");
+        return;
+      }
+
+      if (!appCache) {
+        setMessage("متصفح الجهاز لا يتيح التخزين المؤقت المطلوب.", "msg-failure");
+        return;
+      }
+
+      appCache.addEventListener("checking", function () {
+        if (!cacheDecisionMade && !hasSessionGuard()) {
+          setMessage("جارٍ التحقق من حالة الكاش...", "msg-progress");
+        }
+      }, false);
+      appCache.addEventListener("progress", showProgress, false);
+      appCache.addEventListener("cached", showInstallCompleted, false);
+      appCache.addEventListener("updateready", function () {
+        try { appCache.swapCache(); } catch (e) {}
+        showInstallCompleted();
+      }, false);
+      appCache.addEventListener("noupdate", function () {
+        if (hasSessionGuard()) showRestartInstructions();
+        else if (appCache.status === 1) loadHost();
+      }, false);
+      appCache.addEventListener("error", function () {
+        if (appCache.status === 1) {
+          if (hasSessionGuard()) showRestartInstructions();
+          else loadHost();
+        } else {
+          setMessage("تعذّر تثبيت الكاش. تحقق من اتصال الإنترنت ثم أعد المحاولة.", "msg-failure");
+        }
+      }, false);
+
+      // Do not start GoldHEN in the same browser session that installed/updated the cache.
+      if (hasSessionGuard()) {
+        showRestartInstructions();
+        return;
+      }
+
+      switch (appCache.status) {
+        case 0: // UNCACHED: first-time installation
+          setMessage("جارٍ بدء تثبيت الكاش. لا تغلق المتصفح حتى تكتمل العملية...", "msg-progress");
+          try { appCache.update(); }
+          catch (e) { setMessage("تعذّر بدء تثبيت الكاش. أعد فتح الصفحة أثناء الاتصال بالإنترنت.", "msg-failure"); }
+          break;
+        case 1: // IDLE: wait for the manifest check before deciding to launch
+          setMessage("جارٍ التحقق من الكاش الموجود...", "msg-progress");
+          window.setTimeout(function () {
+            if (!cacheDecisionMade && appCache.status === 1) {
+              if (hasSessionGuard()) showRestartInstructions();
+              else loadHost();
+            }
+          }, 5000);
+          break;
+        case 2: // CHECKING
+        case 3: // DOWNLOADING
+          setMessage("جارٍ تثبيت ملفات التشغيل للاستخدام دون إنترنت...", "msg-progress");
+          break;
+        case 4: // UPDATEREADY: activate the new cache, then require a browser reopen
+          try { appCache.swapCache(); } catch (e) {}
+          showInstallCompleted();
+          break;
+        default:
+          setMessage("حالة التخزين المؤقت غير معروفة. أعد تثبيت الكاش أثناء الاتصال بالإنترنت.", "msg-failure");
+      }
+    })();
+  </script>
+</body>
+</html>

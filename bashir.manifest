@@ -1,0 +1,18 @@
+CACHE MANIFEST
+# Bashir offline cache v7 - light transparent layout, no shadows
+
+CACHE:
+index.html
+bashir.html
+bashir.css
+bashir.bin
+bashir/main.js
+bashir/misc.js
+bashir/userland.js
+bashir/kernel.js
+bashir/worker.js
+bashir/ps4/impl.js
+bashir/ps4/afterglow.js
+
+NETWORK:
+*
