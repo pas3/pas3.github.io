@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" manifest="bashir.manifest">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>تثبيت التخزين المؤقت — Bashir</title>
+  <link rel="stylesheet" href="bashir.css">
+</head>
+<body>
+  <h1 id="cacheTitle">تثبيت التخزين المؤقت</h1>
+<hr>
+  <h1 id="msgs" class="msg-progress" aria-live="polite">جارٍ بدء تثبيت الكاش...</h1>
+  <h1 class="credit">
+    <span>تعريب وتطوير:</span>
+    <span class="credit-name">بشير لصيانة الأجهزة الإلكترونية — أجدابيا، شارع طرابلس الداخلي.</span>
+  </h1>
+
+  <script>
+    (function () {
+      "use strict";
+      var WAIT_KEY = "bashir_wait_browser_restart_v4";
+      var message = document.getElementById("msgs");
+      var cache = window.applicationCache;
+      var decisionMade = false;
+
+      function show(text, className) {
+        if (!message) return;
+        message.textContent = text;
+        message.className = className || "msg-progress";
+      }
+
+      function setGuard() {
+        try { window.sessionStorage.setItem(WAIT_KEY, "1"); } catch (e) {}
+      }
+
+      function finish() {
+        decisionMade = true;
+        setGuard();
+        show("تم تثبيت الكاش بنجاح ✔", "msg-success");
+        window.setTimeout(function () {
+          show("يرجى فصل الإنترنت وإغلاق متصفح PS4 بالكامل، ثم إعادة فتحه.", "msg-progress");
+        }, 1700);
+      }
+
+      function progress(event) {
+        if (!message) return;
+        message.textContent = "جارٍ تثبيت ملفات التشغيل دون اتصال بالإنترنت: ";
+        message.className = "msg-progress";
+        if (event && event.lengthComputable && event.total > 0) {
+          var percent = Math.max(0, Math.min(100, Math.round(event.loaded * 100 / event.total)));
+          var value = document.createElement("bdi");
+          value.setAttribute("dir", "ltr");
+          value.textContent = String(percent) + "%";
+          message.appendChild(value);
+        } else {
+          message.appendChild(document.createTextNode("جارٍ التنزيل..."));
+        }
+      }
+
+      if (!cache) {
+        show("متصفح الجهاز لا يدعم التخزين المؤقت المطلوب.", "msg-failure");
+        return;
+      }
+
+      cache.addEventListener("checking", function () {
+        if (!decisionMade) show("جارٍ التحقق من الكاش الموجود...", "msg-progress");
+      }, false);
+      cache.addEventListener("progress", progress, false);
+      cache.addEventListener("cached", finish, false);
+      cache.addEventListener("updateready", function () {
+        try { cache.swapCache(); } catch (e) {}
+        finish();
+      }, false);
+      cache.addEventListener("noupdate", finish, false);
+      cache.addEventListener("error", function () {
+        if (cache.status === 1) {
+          decisionMade = true;
+          show("الكاش السابق ما زال متاحاً. أغلق المتصفح وأعد فتحه لاستخدامه.", "msg-success");
+          setGuard();
+        } else {
+          show("تعذّر تثبيت الكاش. تحقق من اتصال الإنترنت ثم أعد المحاولة.", "msg-failure");
+        }
+      }, false);
+
+      switch (cache.status) {
+        case 0:
+          show("جارٍ بدء تثبيت الكاش. لا تغلق المتصفح حتى تكتمل العملية...", "msg-progress");
+          try { cache.update(); }
+          catch (e) { show("تعذّر بدء التثبيت. أعد تحميل الصفحة أثناء الاتصال بالإنترنت.", "msg-failure"); }
+          break;
+        case 1:
+          show("جارٍ التحقق من الكاش الموجود...", "msg-progress");
+          window.setTimeout(function () {
+            if (!decisionMade && cache.status === 1) finish();
+          }, 5000);
+          break;
+        case 2:
+        case 3:
+          show("جارٍ تثبيت ملفات التشغيل للاستخدام دون إنترنت...", "msg-progress");
+          break;
+        case 4:
+          try { cache.swapCache(); } catch (e) {}
+          finish();
+          break;
+        default:
+          show("حالة التخزين المؤقت غير معروفة. أعد المحاولة أثناء الاتصال بالإنترنت.", "msg-failure");
+      }
+    })();
+  </script>
+</body>
+</html>
