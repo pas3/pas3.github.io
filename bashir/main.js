@@ -49,10 +49,10 @@ function hostOk() {
   showHostStatus("تم تحميل GoldHEN بنجاح — بشير للصيانة ...", "success");
 }
 function hostFail() {
-  showHostStatus("لم يكتمل تحميل GoldHEN في هذه المحاولة. أغلق المتصفح وأعد فتحه ثم حاول مجدداً؛ لا تُعد تشغيل الجهاز إلا إذا استمرت المشكلة", "failure");
+  showHostStatus("فشل تحميل GoldHEN . أغلق المتصفح وأعد فتحه ثم حاول مجدداً؛ أعد تشغيل الجهاز إذا استمرت المشكلة", "failure");
 }
 function hostAlready() {
-  showHostStatus("النظام مفعّل مسبقاً — GoldHEN لا يحتاج إلى إعادة تحميل في هذه الحالة.", "success");
+  showHostStatus("النظام مفعّل مسبقاً؛ أعد تشغيل الجهاز إذا لم يظهر GoldHEN  — بشير للصيانة", "success");
 }
 
 window.onerror = function (message, source, line, column, error) {
