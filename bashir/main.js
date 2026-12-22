@@ -52,7 +52,7 @@ function hostFail() {
   showHostStatus("لم يكتمل تحميل GoldHEN في هذه المحاولة. أغلق المتصفح وأعد فتحه ثم حاول مجدداً؛ لا تُعد تشغيل الجهاز إلا إذا استمرت المشكلة", "failure");
 }
 function hostAlready() {
-  showHostStatus("صلاحيات النظام موجودة مسبقاً، وتم التحقق من تشغيل GoldHEN بنجاح.", "success");
+  showHostStatus("النظام مفعّل مسبقاً؛ أعد تشغيل الجهاز إذا لم يظهر GoldHEN  — بشير للصيانة", "success");
 }
 
 window.onerror = function (message, source, line, column, error) {
