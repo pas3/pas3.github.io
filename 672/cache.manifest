@@ -1,0 +1,12 @@
+CACHE MANIFEST
+# Bashir Electronic - 6.72 - gold instruction message and refreshed background - 2027-01-02 - inline HTML styling
+
+CACHE:
+../bashir.bin
+index.html
+jb.js
+exp_loader.js
+exploit_init.js
+
+NETWORK:
+*

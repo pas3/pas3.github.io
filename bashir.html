@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" manifest="bashir.manifest">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="dark">
+<title>تثبيت التخزين المؤقت</title>
+<style>
+/* تنسيق مضمّن داخل الصفحة لتجنب الملفات الخارجية */
+:root{color-scheme:dark;--accent:#e5c47c;--success-gold:#ffd700;--message-gold:#f5d887;--version-gold:#ffdc78;--text:#fffdf5;--navy:rgba(8,15,27,.86);--edge:rgba(224,184,96,.52);--glow:0 10px 28px rgba(0,0,0,.38),0 0 20px rgba(218,166,65,.16),inset 0 1px rgba(255,239,194,.10)}
+*{box-sizing:border-box}
+html,body{min-height:100%;direction:rtl}
+body{margin:0;min-height:100vh;padding:28px 18px 95px;text-align:center;unicode-bidi:plaintext;color:var(--text);font-family:Tahoma,Arial,sans-serif;background:radial-gradient(ellipse at 14% 18%,rgba(210,163,74,.17) 0%,transparent 37%),radial-gradient(ellipse at 86% 78%,rgba(173,126,43,.13) 0%,transparent 38%),radial-gradient(ellipse at 50% -8%,rgba(255,220,150,.11) 0%,transparent 43%),radial-gradient(ellipse at 52% 110%,rgba(5,12,23,.72) 0%,transparent 48%),linear-gradient(135deg,#080f1b 0%,#102238 46%,#080e18 100%);background-attachment:fixed}
+.fw-badge,#supportedFirmware,body>h1:first-of-type:not(#msgs){background:var(--navy);border:1px solid var(--edge);box-shadow:var(--glow)}
+.fw-badge{display:none;width:fit-content;max-width:94%;margin:0 auto 18px;padding:10px 18px;border-radius:999px;font-size:17px;font-weight:700}
+.fw-badge.show{display:block}
+.fw-badge bdi,#msgs bdi,#fwVersion{color:var(--version-gold)!important;direction:ltr;unicode-bidi:isolate;display:inline-block;font-variant-numeric:tabular-nums;text-shadow:0 0 10px rgba(255,210,105,.36)}#fwVersion{font-size:1.08em;font-weight:800}
+h1{color:#f5ecd7;text-shadow:0 0 12px rgba(221,196,138,.28),0 2px 5px #000;line-height:1.5;overflow-wrap:anywhere}
+body>h1:first-of-type:not(#msgs){width:fit-content;max-width:94%;margin:8px auto 22px;padding:11px 22px;border-radius:999px}
+body>h1:last-of-type:not(#msgs),.footer{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:10;background:rgba(3,11,26,.85);border:1px solid rgba(221,196,138,.42);box-shadow:var(--glow);text-align:center;overflow-wrap:anywhere}
+body>h1:last-of-type:not(#msgs){width:min(1080px,94%);margin:0;padding:10px 18px;border-radius:17px;font-size:clamp(14px,1.8vw,20px)}
+hr{width:min(760px,92%);border:0;height:1px;background:linear-gradient(90deg,transparent,rgba(221,196,138,.72),transparent);box-shadow:0 0 10px rgba(221,196,138,.32)}
+#supportedFirmware{display:block;width:fit-content;max-width:96%;margin:8px auto 0;padding:12px 20px;color:#fff;border-radius:18px;line-height:1.8}
+#supportedFirmware .fw-title{display:inline-block;color:#fff!important;font-weight:700}
+#supportedFirmware .fw-list{display:inline-block;margin-right:5px;color:var(--version-gold)!important;font-weight:700;text-shadow:0 0 8px rgba(255,210,105,.28)}
+#msgs{width:min(900px,94%);margin:135px auto 0!important;padding:24px 20px;background:radial-gradient(ellipse at 50% 0%,rgba(190,143,52,.10) 0%,transparent 66%),rgba(2,9,22,.88);border:1px solid rgba(224,184,96,.60);border-radius:22px;box-shadow:0 18px 42px rgba(0,0,0,.42),0 0 25px rgba(218,166,65,.16),inset 0 1px rgba(255,239,194,.10);color:var(--message-gold)!important;font-size:24px!important;line-height:1.95;letter-spacing:0;word-spacing:1px;overflow-wrap:anywhere;text-shadow:0 0 10px rgba(245,216,135,.16),0 1px 3px #000}
+#msgs.msg-success,#msgs.msg-gold,#msgs.msg-progress{color:var(--message-gold)!important;border-color:rgba(232,190,99,.88);box-shadow:0 18px 42px rgba(0,0,0,.40),0 0 26px rgba(214,164,65,.24),inset 0 1px rgba(255,239,194,.14);text-shadow:0 0 12px rgba(245,216,135,.30),0 1px 3px #000}
+#msgs.msg-failure{color:#ff5968!important;border-color:rgba(255,104,122,.90);box-shadow:0 18px 42px rgba(0,0,0,.40),0 0 25px rgba(255,82,104,.24);text-shadow:0 0 10px rgba(255,82,104,.18),0 1px 3px #000}
+.footer{width:min(760px,94%);padding:12px 18px;border-radius:12px;font-size:clamp(15px,1.8vw,22px);font-weight:700;line-height:1.6}
+.footer .gold{color:var(--accent);font-weight:800;white-space:nowrap}
+@media(max-width:600px){
+  body{padding:16px 10px 85px;background-attachment:scroll}
+  body>h1:first-of-type:not(#msgs){padding:9px 15px}
+  body>h1:last-of-type:not(#msgs),.footer{bottom:12px;padding:9px 12px;font-size:13px}
+  #supportedFirmware{padding:10px 13px}
+  #msgs{margin-top:85px!important;padding:18px 12px;border-radius:19px}
+}
+</style>
+</head>
+<body>
+<div id="fwBadge" class="fw-badge show" aria-live="polite">
+  إصدار النظام المكتشف: <bdi id="fwVersion" dir="ltr">---</bdi>
+</div>
+<h1>تثبيت ذاكرة التخزين المؤقت</h1>
+<h1 id="msgs" class="msg-progress" aria-live="polite">جارٍ بدء تثبيت الكاش. لا تغلق المتصفح حتى تكتمل العملية.</h1>
+<h1 style="margin-top: 32px; font-size: 16px; font-weight: normal; color: #ffffff;">
+  <span style="color: #ffffff;">تصميم وتطوير:</span>
+  <span style="color: #e4ca91;">بشير لصيانة الأجهزة الإلكترونية : أجدابيا ليبيا - شارع طرابلس الداخلي.</span>
+  <span> - </span>
+  <bdi dir="ltr"><span style="color: #ffffff;">Special Thanks to:</span>
+  <span style="color: #e4ca91;">ItsJokerZz, Gamer Hack, AlAzif, ChendoChap</span></bdi>
+</h1>
+<script>
+(function detectFirmwareVersion() {
+    var match = navigator.userAgent.match(/PlayStation 4[ /]([\d.]+)/i);
+    var value = match ? match[1] : '---';
+    var versionElement = document.getElementById('fwVersion');
+    if (versionElement) versionElement.textContent = value;
+})();
+
+history.replaceState(null, null, 'index.html');
+var histlength = history.length;
+history.go(-histlength);
+
+function setCacheStatus(message, status) {
+    var el = document.getElementById('msgs');
+    if (!el) {
+        window.pendingCacheStatus = { message: message, status: status };
+        return;
+    }
+    el.textContent = message;
+    el.classList.remove('msg-success', 'msg-failure', 'msg-progress', 'msg-gold');
+    if (status === 'success' || status === 'failure' || status === 'progress' || status === 'gold') {
+        el.classList.add('msg-' + status);
+    }
+}
+
+function DLProgress(e) {
+    var percent = e && e.total ? Math.round((e.loaded / e.total) * 100) : 0;
+    var el = document.getElementById('msgs');
+    if (!el) {
+        setCacheStatus('جارٍ تثبيت ذاكرة التخزين المؤقت دون اتصال بالإنترنت: ' + percent + '%', 'progress');
+        return;
+    }
+    el.textContent = 'جارٍ تثبيت ذاكرة التخزين المؤقت دون اتصال بالإنترنت: ';
+    var percentNode = document.createElement('bdi');
+    percentNode.setAttribute('dir', 'ltr');
+    percentNode.textContent = percent + '%';
+    el.appendChild(percentNode);
+    el.classList.remove('msg-success', 'msg-failure', 'msg-progress', 'msg-gold');
+    el.classList.add('msg-progress');
+}
+
+function DisplayCacheProgress() {
+    setCacheStatus('تم تثبيت ذاكرة التخزين المؤقت بنجاح ✔', 'success');
+    setTimeout(function() {
+        setCacheStatus('يرجى فصل الإنترنت وإغلاق متصفح PS4 بالكامل، ثم إعادة فتحه.', 'gold');
+    }, 1500);
+}
+
+var appCache = window.applicationCache;
+if (!appCache) {
+    setCacheStatus('متصفح الجهاز لا يتيح التخزين المؤقت المطلوب.', 'failure');
+} else {
+    appCache.addEventListener('progress', DLProgress, false);
+    appCache.oncached = function() { DisplayCacheProgress(); };
+    appCache.onupdateready = function() { DisplayCacheProgress(); };
+    appCache.onnoupdate = function() {
+        setCacheStatus('ذاكرة التخزين المؤقت مثبتة ومحدثة مسبقاً.', 'success');
+    };
+    appCache.onerror = function() {
+        setCacheStatus('خطأ أثناء تثبيت ذاكرة التخزين المؤقت. امسح بيانات المتصفح وأعد فتحه.', 'failure');
+    };
+    appCache.onobsolete = function() {
+        setCacheStatus('ملف الكاش لم يعد صالحاً على الخادم. تحقق من رابط الصفحة ثم أعد المحاولة.', 'failure');
+    };
+}
+
+if (window.pendingCacheStatus) {
+    setCacheStatus(window.pendingCacheStatus.message, window.pendingCacheStatus.status);
+    window.pendingCacheStatus = null;
+}
+</script>
+</body>
+</html>

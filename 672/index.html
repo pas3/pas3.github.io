@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" manifest="cache.manifest">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="dark">
+<title>Bashir Electronic</title>
+<style>
+/* تنسيق مضمّن داخل الصفحة لتجنب الملفات الخارجية */
+:root{color-scheme:dark;--accent:#e5c47c;--success-gold:#ffd700;--message-gold:#f5d887;--version-gold:#ffdc78;--text:#fffdf5;--navy:rgba(8,15,27,.86);--edge:rgba(224,184,96,.52);--glow:0 10px 28px rgba(0,0,0,.38),0 0 20px rgba(218,166,65,.16),inset 0 1px rgba(255,239,194,.10)}
+*{box-sizing:border-box}
+html,body{min-height:100%;direction:rtl}
+body{margin:0;min-height:100vh;padding:28px 18px 95px;text-align:center;unicode-bidi:plaintext;color:var(--text);font-family:Tahoma,Arial,sans-serif;background:radial-gradient(ellipse at 14% 18%,rgba(210,163,74,.17) 0%,transparent 37%),radial-gradient(ellipse at 86% 78%,rgba(173,126,43,.13) 0%,transparent 38%),radial-gradient(ellipse at 50% -8%,rgba(255,220,150,.11) 0%,transparent 43%),radial-gradient(ellipse at 52% 110%,rgba(5,12,23,.72) 0%,transparent 48%),linear-gradient(135deg,#080f1b 0%,#102238 46%,#080e18 100%);background-attachment:fixed}
+.fw-badge,#supportedFirmware,body>h1:first-of-type:not(#msgs){background:var(--navy);border:1px solid var(--edge);box-shadow:var(--glow)}
+.fw-badge{display:none;width:fit-content;max-width:94%;margin:0 auto 18px;padding:10px 18px;border-radius:999px;font-size:17px;font-weight:700}
+.fw-badge.show{display:block}
+.fw-badge bdi,#msgs bdi,#fwVersion{color:var(--version-gold)!important;direction:ltr;unicode-bidi:isolate;display:inline-block;font-variant-numeric:tabular-nums;text-shadow:0 0 10px rgba(255,210,105,.36)}#fwVersion{font-size:1.08em;font-weight:800}
+h1{color:#f5ecd7;text-shadow:0 0 12px rgba(221,196,138,.28),0 2px 5px #000;line-height:1.5;overflow-wrap:anywhere}
+body>h1:first-of-type:not(#msgs){width:fit-content;max-width:94%;margin:8px auto 22px;padding:11px 22px;border-radius:999px}
+body>h1:last-of-type:not(#msgs),.footer{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:10;background:rgba(3,11,26,.85);border:1px solid rgba(221,196,138,.42);box-shadow:var(--glow);text-align:center;overflow-wrap:anywhere}
+body>h1:last-of-type:not(#msgs){width:min(1080px,94%);margin:0;padding:10px 18px;border-radius:17px;font-size:clamp(14px,1.8vw,20px)}
+hr{width:min(760px,92%);border:0;height:1px;background:linear-gradient(90deg,transparent,rgba(221,196,138,.72),transparent);box-shadow:0 0 10px rgba(221,196,138,.32)}
+#supportedFirmware{display:block;width:fit-content;max-width:96%;margin:8px auto 0;padding:12px 20px;color:#fff;border-radius:18px;line-height:1.8}
+#supportedFirmware .fw-title{display:inline-block;color:#fff!important;font-weight:700}
+#supportedFirmware .fw-list{display:inline-block;margin-right:5px;color:var(--version-gold)!important;font-weight:700;text-shadow:0 0 8px rgba(255,210,105,.28)}
+#msgs{width:min(900px,94%);margin:135px auto 0!important;padding:24px 20px;background:radial-gradient(ellipse at 50% 0%,rgba(190,143,52,.10) 0%,transparent 66%),rgba(2,9,22,.88);border:1px solid rgba(224,184,96,.60);border-radius:22px;box-shadow:0 18px 42px rgba(0,0,0,.42),0 0 25px rgba(218,166,65,.16),inset 0 1px rgba(255,239,194,.10);color:var(--message-gold)!important;font-size:24px!important;line-height:1.95;letter-spacing:0;word-spacing:1px;overflow-wrap:anywhere;text-shadow:0 0 10px rgba(245,216,135,.16),0 1px 3px #000}
+#msgs.msg-success,#msgs.msg-gold,#msgs.msg-progress{color:var(--message-gold)!important;border-color:rgba(232,190,99,.88);box-shadow:0 18px 42px rgba(0,0,0,.40),0 0 26px rgba(214,164,65,.24),inset 0 1px rgba(255,239,194,.14);text-shadow:0 0 12px rgba(245,216,135,.30),0 1px 3px #000}
+#msgs.msg-failure{color:#ff5968!important;border-color:rgba(255,104,122,.90);box-shadow:0 18px 42px rgba(0,0,0,.40),0 0 25px rgba(255,82,104,.24);text-shadow:0 0 10px rgba(255,82,104,.18),0 1px 3px #000}
+.footer{width:min(760px,94%);padding:12px 18px;border-radius:12px;font-size:clamp(15px,1.8vw,22px);font-weight:700;line-height:1.6}
+.footer .gold{color:var(--accent);font-weight:800;white-space:nowrap}
+@media(max-width:600px){
+  body{padding:16px 10px 85px;background-attachment:scroll}
+  body>h1:first-of-type:not(#msgs){padding:9px 15px}
+  body>h1:last-of-type:not(#msgs),.footer{bottom:12px;padding:9px 12px;font-size:13px}
+  #supportedFirmware{padding:10px 13px}
+  #msgs{margin-top:85px!important;padding:18px 12px;border-radius:19px}
+}
+</style>
+<script src="jb.js"></script>
+</head>
+<body onload="handle672PageLoad();">
+<div id="fwBadge" class="fw-badge show" aria-live="polite">
+  <span style="color:#ffd700;">نجاح: <bdi id="passCounter" dir="ltr">0</bdi></span>
+  <span style="color:#ffffff; margin: 0 10px;"></span>
+  <span>إصدار النظام المكتشف: <bdi id="fwVersion" dir="ltr">---</bdi></span>
+</div>
+<script>
+(function detectFirmwareVersion() {
+    var match = navigator.userAgent.match(/PlayStation 4[ /]([\d.]+)/i);
+    var value = match ? match[1] : '---';
+    var versionElement = document.getElementById('fwVersion');
+    if (versionElement) versionElement.textContent = value;
+})();
+</script>
+<script>
+window.goldhenLoadStarted = false;
+window.goldhenStatusFinal = false;
+window.pending672Status = null;
+window.setStatusMessage = function(message, status) {
+    var el = document.getElementById('msgs');
+    if (!el) {
+        window.pending672Status = { message: message, status: status };
+        return;
+    }
+    el.textContent = message;
+    el.classList.remove('msg-success', 'msg-failure', 'msg-progress', 'msg-gold');
+    if (status === 'success' || status === 'failure' || status === 'progress' || status === 'gold') {
+        el.classList.add('msg-' + status);
+    }
+};
+window.cacheJustInstalled672 = false;
+window.exploit672Initialized = false;
+window.exploit672InitStarted = false;
+window.goldhenStartAfterInit672 = false;
+window.initialize672Exploit = function(startGoldhen) {
+    if (startGoldhen) window.goldhenStartAfterInit672 = true;
+    if (window.exploit672Initialized) {
+        if (window.goldhenStartAfterInit672 && !window.cacheJustInstalled672 && !window.goldhenLoadStarted) {
+            window.goldhenStartAfterInit672 = false;
+            setTimeout(function() { if (typeof load_goldhen === 'function') load_goldhen(); }, 50);
+        }
+        return;
+    }
+    if (window.exploit672InitStarted) return;
+    window.exploit672InitStarted = true;
+    var script = document.createElement('script');
+    script.async = false;
+    script.src = 'exploit_init.js';
+    script.onload = function() {
+        window.exploit672Initialized = true;
+        window.exploit672InitStarted = false;
+        if (window.goldhenStartAfterInit672 && !window.cacheJustInstalled672 && !window.goldhenLoadStarted) {
+            window.goldhenStartAfterInit672 = false;
+            setTimeout(function() { if (typeof load_goldhen === 'function') load_goldhen(); }, 50);
+        }
+    };
+    script.onerror = function() {
+        window.exploit672InitStarted = false;
+        window.setStatusMessage('تعذر تحميل ملف تهيئة الاستغلال المحلي. تحقق من تثبيت الكاش.', 'failure');
+    };
+    document.getElementsByTagName('head')[0].appendChild(script);
+};
+window.handle672PageLoad = function() {
+    if (localStorage.cached672 === 'yes' && !window.cacheJustInstalled672) {
+        window.initialize672Exploit(true);
+    }
+};
+(function attach672CacheEvents() {
+    var appCache = window.applicationCache;
+    if (!appCache) {
+        window.setStatusMessage('متصفح الجهاز لا يتيح التخزين المؤقت المطلوب لإصدار 6.72.', 'failure');
+        return;
+    }
+    appCache.onprogress = function(e) {
+        if (window.goldhenLoadStarted) return;
+        var percent = e && e.total ? Math.round((e.loaded / e.total) * 100) : 0;
+        var el = document.getElementById('msgs');
+        if (!el) {
+            window.pending672Status = {
+                message: 'جارٍ تثبيت ذاكرة التخزين المؤقت دون اتصال بالإنترنت: ' + percent + '%',
+                status: 'progress'
+            };
+            return;
+        }
+        el.textContent = 'جارٍ تثبيت ذاكرة التخزين المؤقت دون اتصال بالإنترنت: ';
+        var percentNode = document.createElement('bdi');
+        percentNode.setAttribute('dir', 'ltr');
+        percentNode.textContent = String(percent) + '%';
+        el.appendChild(percentNode);
+        el.classList.remove('msg-success', 'msg-failure', 'msg-progress', 'msg-gold');
+        el.classList.add('msg-progress');
+    };
+    appCache.oncached = function() {
+        var wasCached = localStorage.cached672 === 'yes';
+        localStorage.cached672 = 'yes';
+        if (!wasCached) window.cacheJustInstalled672 = true;
+        window.initialize672Exploit(false);
+        if (window.goldhenLoadStarted) return;
+        window.setStatusMessage('تم تثبيت ذاكرة التخزين المؤقت بنجاح ✔', 'success');
+        setTimeout(function() {
+            if (!window.goldhenLoadStarted) {
+                window.setStatusMessage('يرجى قطع الاتصال بالشبكة، وإغلاق المتصفح، ثم إعادة تشغيله ...', 'gold');
+            }
+        }, 2000);
+    };
+    appCache.onnoupdate = function() {
+        localStorage.cached672 = 'yes';
+        window.initialize672Exploit(false);
+        if (!window.goldhenLoadStarted) {
+            window.setStatusMessage('ذاكرة التخزين المؤقت مثبتة ومحدثة مسبقاً.', 'success');
+        }
+    };
+    appCache.onerror = function() {
+        if (localStorage.cached672 === 'yes') {
+                return;
+        }
+        window.setStatusMessage('تعذر تثبيت الكاش لأول مرة. اتصل بالإنترنت وتأكد من وجود مساحة خالية كافية، ثم أعد فتح الصفحة.', 'failure');
+    };
+})();
+<!-- Experimental: exploit bootstrap is loaded after AppCache readiness. -->
+</script>
+<hr>
+<br>
+<h1 id="msgs" class="msg-progress" aria-live="polite">جارٍ تحميل GoldHEN... يُرجى الانتظار</h1>
+<h1 style="margin-top: 32px; font-size: 16px; font-weight: normal; color: #ffffff;">
+  <span style="color: #ffffff;">تصميم وتطوير:</span>
+  <span style="color: #e4ca91;">بشير لصيانة الأجهزة الإلكترونية : أجدابيا ليبيا - شارع طرابلس الداخلي.</span>
+  <span> - </span>
+  <bdi dir="ltr"><span style="color: #ffffff;">Special Thanks to:</span>
+  <span style="color: #e4ca91;">ItsJokerZz, Gamer Hack, AlAzif, ChendoChap</span></bdi>
+</h1>
+<script>
+if (window.pending672Status) {
+    window.setStatusMessage(window.pending672Status.message, window.pending672Status.status);
+    window.pending672Status = null;
+}
+</script>
+<script>
+if (localStorage.passcount == null) localStorage.passcount = 0;
+var passCounter = document.getElementById('passCounter');
+if (passCounter) passCounter.textContent = localStorage.passcount;
+function load_goldhen() {
+    window.goldhenLoadStarted = true;
+    window.goldhenStatusFinal = false;
+    window.setStatusMessage('جارٍ تحميل GoldHEN... يُرجى الانتظار', 'progress');
+    LoadedMSG = 'تم تحميل GoldHEN بنجاح  — بشير للصيانة';
+    PLfile = '../bashir.bin';
+    setTimeout(function() {
+        try {
+            jailbreak();
+        } catch (e) {
+            window.goldhenStatusFinal = true;
+            window.setStatusMessage('فشل تحميل ملف GoldHEN! يجب عليك إعادة تشغيل جهازك الآن والمحاولة مجدداً.', 'failure');
+        }
+    }, 500);
+}
+</script>
+</body>
+</html>
